@@ -1,0 +1,33 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('citas_medicas', function (Blueprint $table) {
+            $table->id();
+            $table->unsignedBigInteger('persona_id'); // Solo columna, sin clave foránea
+            $table->unsignedBigInteger('mascota_id'); // Solo columna, sin clave foránea
+            $table->date('fecha_cita');
+            $table->time('hora_cita');
+            $table->boolean('atendido')->default(false);
+            $table->text('descripcion')->nullable();
+            $table->timestamps();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('citas_medicas');
+    }
+};
